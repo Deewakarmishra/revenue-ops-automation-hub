@@ -1,0 +1,38 @@
+name: high_value_lead_routing
+description: >-
+  When a high-value lead comes in from the marketing site, enrich the contact
+  in HubSpot, ping the sales channel, and send an internal follow-up reminder.
+enabled: true
+trigger:
+  provider: forms
+  event_type: lead.high_value
+retry:
+  max_attempts: 3
+  backoff_base_seconds: 2.0
+  backoff_max_seconds: 20.0
+steps:
+  - id: upsert_lead
+    uses: hubspot.upsert_contact
+    with:
+      email: "{{ event.email }}"
+      lifecycle_stage: opportunity
+      properties:
+        firstname: "{{ event.first_name }}"
+        lastname: "{{ event.last_name }}"
+        company: "{{ event.company }}"
+        annual_revenue_band: "{{ event.annual_revenue_band }}"
+        lead_score: "{{ event.lead_score }}"
+        lead_source: "{{ event.utm_source | default('direct') }}"
+  - id: route_to_owner
+    uses: slack.post_message
+    with:
+      channel: "#sales-high-value"
+      text: >-
+        :rocket: New high-value lead — {{ event.first_name }} {{ event.last_name }}
+        @ {{ event.company }} (score {{ event.lead_score }}). Route owner: {{ event.suggested_owner }}.
+  - id: schedule_followup
+    uses: email.send
+    with:
+      to: "{{ event.suggested_owner }}"
+      subject: "Follow up with {{ event.first_name }} {{ event.last_name }} ({{ event.company }})"
+      template: internal_followup_reminder

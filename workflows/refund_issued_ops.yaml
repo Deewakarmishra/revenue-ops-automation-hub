@@ -1,0 +1,38 @@
+name: refund_issued_ops
+description: >-
+  When a refund is issued in Stripe, update the contact in HubSpot, notify the
+  finance channel, and post a support note via the generic HTTP connector.
+enabled: true
+trigger:
+  provider: stripe
+  event_type: charge.refunded
+retry:
+  max_attempts: 3
+  backoff_base_seconds: 2.0
+  backoff_max_seconds: 20.0
+steps:
+  - id: update_contact
+    uses: hubspot.upsert_contact
+    with:
+      email: "{{ event.data.object.billing_details.email | default(event.data.object.receipt_email) }}"
+      properties:
+        last_refund_amount_cents: "{{ event.data.object.amount_refunded }}"
+        last_refund_reason: "{{ event.data.object.refunds.data[0].reason | default('unknown') }}"
+  - id: notify_finance
+    uses: slack.post_message
+    with:
+      channel: "#finance"
+      text: >-
+        :receipt: Refund issued — {{ event.data.object.amount_refunded }}
+        {{ event.data.object.currency | upper }} for charge {{ event.data.object.id }}.
+  - id: support_note
+    uses: http.request
+    with:
+      method: POST
+      url: https://example.com/internal/support-notes
+      json:
+        type: refund_issued
+        charge_id: "{{ event.data.object.id }}"
+        amount: "{{ event.data.object.amount_refunded }}"
+        currency: "{{ event.data.object.currency }}"
+    continue_on_error: true

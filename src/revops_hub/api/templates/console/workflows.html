@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Workflows · RevenueOps Hub{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Workflows</h1></header>
+
+{% if workflows %}
+<table class="table">
+  <thead>
+    <tr><th>Name</th><th>Trigger</th><th>Enabled</th><th>Created</th></tr>
+  </thead>
+  <tbody>
+    {% for w in workflows %}
+    <tr>
+      <td><a href="/workflows/{{ w.id }}"><code>{{ w.name }}</code></a></td>
+      <td>{{ w.trigger_provider }} · {{ w.trigger_event_type }}</td>
+      <td>{% if w.is_enabled %}<span class="pill pill-succeeded">enabled</span>{% else %}<span class="pill">disabled</span>{% endif %}</td>
+      <td>{{ w.created_at.strftime('%Y-%m-%d') if w.created_at else '' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No workflows yet. Drop YAML files into <code>workflows/</code> and run <code>make db-init</code>.</p>
+{% endif %}
+{% endblock %}

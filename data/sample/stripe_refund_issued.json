@@ -1,0 +1,35 @@
+{
+  "id": "evt_demo_refund_001",
+  "object": "event",
+  "api_version": "2024-04-10",
+  "created": 1747802000,
+  "type": "charge.refunded",
+  "livemode": false,
+  "data": {
+    "object": {
+      "id": "ch_demo_001",
+      "object": "charge",
+      "amount": 14900,
+      "amount_refunded": 14900,
+      "currency": "usd",
+      "billing_details": {
+        "email": "rosa@acme-customer.test",
+        "name": "Rosa Diaz"
+      },
+      "receipt_email": "rosa@acme-customer.test",
+      "refunds": {
+        "object": "list",
+        "data": [
+          {
+            "id": "re_demo_001",
+            "object": "refund",
+            "amount": 14900,
+            "currency": "usd",
+            "reason": "requested_by_customer",
+            "status": "succeeded"
+          }
+        ]
+      }
+    }
+  }
+}

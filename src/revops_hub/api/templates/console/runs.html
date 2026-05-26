@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Runs · RevenueOps Hub{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Runs</h1><p class="subtle">Last 100 workflow executions.</p></header>
+
+{% if runs %}
+<table class="table">
+  <thead>
+    <tr><th>Workflow</th><th>Status</th><th>Attempt</th><th>Duration</th><th>Started</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for run in runs %}
+    <tr>
+      <td>{{ run.workflow_name }}</td>
+      <td><span class="pill pill-{{ run.status.value }}">{{ run.status.value }}</span></td>
+      <td>{{ run.attempt }}</td>
+      <td>{{ run.duration_ms | humanize_duration_ms }}</td>
+      <td>{{ run.created_at.strftime('%Y-%m-%d %H:%M:%SZ') if run.created_at else '' }}</td>
+      <td><a class="btn btn-sm" href="/runs/{{ run.id }}">Open</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No runs yet. Fire a fixture from <a href="/demo">Demo Launcher</a>.</p>
+{% endif %}
+{% endblock %}

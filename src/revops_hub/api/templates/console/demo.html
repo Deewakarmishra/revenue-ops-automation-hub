@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Demo Launcher · RevenueOps Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Demo Launcher</h1>
+  <p class="subtle">
+    Fire any shipped fixture through the engine in-process. The matching workflow runs against
+    mock connectors and you'll be redirected to the run timeline.
+  </p>
+</header>
+
+{% if fixtures %}
+<section>
+  <table class="table">
+    <thead>
+      <tr><th>Fixture</th><th>Provider</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for f in fixtures %}
+      <tr>
+        <td><code>{{ f.name }}</code></td>
+        <td>
+          {% if 'stripe' in f.name %}stripe
+          {% elif 'lead' in f.name %}forms
+          {% else %}generic{% endif %}
+        </td>
+        <td>
+          <form action="/demo/fire" method="post" class="inline-form">
+            <input type="hidden" name="fixture_path" value="{{ f.path }}" />
+            <input type="hidden" name="provider" value="{% if 'stripe' in f.name %}stripe{% elif 'lead' in f.name %}forms{% else %}generic{% endif %}" />
+            <button class="btn btn-primary btn-sm" type="submit">Fire</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% else %}
+<p class="empty">No fixtures found. Ship JSON files under <code>data/sample/</code> and refresh.</p>
+{% endif %}
+{% endblock %}

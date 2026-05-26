@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign in · RevenueOps Hub{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-card">
+    <h1>Sign in</h1>
+    <p class="subtle">Operator console for the RevenueOps Automation Hub.</p>
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+    <form action="/login" method="post" class="form">
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" required autofocus />
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" required />
+      </label>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+    <p class="subtle">
+      Default demo credentials are seeded by <code>make demo</code> and printed to the console.
+    </p>
+  </div>
+</div>
+{% endblock %}

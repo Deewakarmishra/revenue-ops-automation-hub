@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Connectors · RevenueOps Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Connectors</h1>
+  <p class="subtle">
+    Connector mode: <span class="pill pill-{{ 'succeeded' if connector_mode == 'live' else 'queued' }}">{{ connector_mode }}</span>
+    — accounts hold encrypted per-tenant credentials. The UI only ever shows masked values.
+  </p>
+</header>
+
+<section>
+  <h2>Accounts</h2>
+  {% if accounts %}
+  <table class="table">
+    <thead>
+      <tr><th>Provider</th><th>Name</th><th>Enabled</th><th>Credentials (masked)</th><th>Metadata</th></tr>
+    </thead>
+    <tbody>
+      {% for a in accounts %}
+      <tr>
+        <td>{{ a.provider }}</td>
+        <td>{{ a.name }}</td>
+        <td>{% if a.is_enabled %}<span class="pill pill-succeeded">enabled</span>{% else %}<span class="pill">disabled</span>{% endif %}</td>
+        <td><pre class="code-inline"><code>{{ a.masked | tojson }}</code></pre></td>
+        <td><pre class="code-inline"><code>{{ a.public_metadata | tojson }}</code></pre></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">
+    No connector accounts configured. The platform is running in <strong>{{ connector_mode }}</strong> mode and
+    will use the global env credentials (or mock fallback when those are still placeholders).
+  </p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Available actions</h2>
+  <p class="subtle">Every action registered on the global registry — workflows reference these as <code>&lt;provider&gt;.&lt;action&gt;</code>.</p>
+  <ul>
+    {% for action in actions %}
+      <li><code>{{ action }}</code></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

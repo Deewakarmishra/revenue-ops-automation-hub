@@ -1,0 +1,38 @@
+name: payment_success_revenue_ops
+description: >-
+  When a Stripe checkout session completes, upsert the customer into HubSpot,
+  notify the revenue channel in Slack, and send a payment-confirmation email.
+enabled: true
+trigger:
+  provider: stripe
+  event_type: checkout.session.completed
+retry:
+  max_attempts: 4
+  backoff_base_seconds: 2.0
+  backoff_max_seconds: 30.0
+steps:
+  - id: upsert_customer
+    uses: hubspot.upsert_contact
+    with:
+      email: "{{ event.data.object.customer_details.email }}"
+      lifecycle_stage: customer
+      properties:
+        firstname: "{{ event.data.object.customer_details.name }}"
+        last_payment_amount_cents: "{{ event.data.object.amount_total }}"
+        last_payment_currency: "{{ event.data.object.currency }}"
+  - id: notify_revenue
+    uses: slack.post_message
+    with:
+      channel: "#revenue"
+      text: >-
+        :moneybag: Payment received from {{ event.data.object.customer_details.email }}
+        for {{ event.data.object.amount_total }} {{ event.data.object.currency | upper }}.
+  - id: send_confirmation
+    uses: email.send
+    with:
+      to: "{{ event.data.object.customer_details.email }}"
+      subject: "Thanks for your payment"
+      template: payment_confirmation
+      body: >-
+        Hi {{ event.data.object.customer_details.name }}, we received your payment
+        of {{ event.data.object.amount_total }} {{ event.data.object.currency | upper }}.

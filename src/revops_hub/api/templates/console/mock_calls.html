@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Mock Calls · RevenueOps Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Mock Calls</h1>
+  <p class="subtle">
+    All outbound connector calls made in <strong>mock mode</strong> are recorded here so you can
+    inspect the platform end-to-end without configuring real SaaS credentials.
+  </p>
+</header>
+
+{% if calls %}
+<table class="table">
+  <thead>
+    <tr><th>Time</th><th>Provider</th><th>Action</th><th>Step</th><th>Params</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    {% for c in calls %}
+    <tr>
+      <td>{{ c.timestamp.strftime('%H:%M:%S') }}</td>
+      <td>{{ c.provider }}</td>
+      <td><code>{{ c.action }}</code></td>
+      <td><code>{{ c.step_id }}</code></td>
+      <td><pre class="code-inline"><code>{{ c.params | tojson }}</code></pre></td>
+      <td><pre class="code-inline"><code>{{ c.result | tojson }}</code></pre></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No mock calls yet. Trigger a workflow run to populate this view.</p>
+{% endif %}
+{% endblock %}

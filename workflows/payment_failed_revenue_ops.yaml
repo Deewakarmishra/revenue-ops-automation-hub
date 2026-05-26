@@ -1,0 +1,36 @@
+name: payment_failed_revenue_ops
+description: >-
+  When a Stripe payment fails, notify Slack, mark the contact as past_due in
+  HubSpot, and send a retry-payment email.
+enabled: true
+trigger:
+  provider: stripe
+  event_type: payment_intent.payment_failed
+retry:
+  max_attempts: 3
+  backoff_base_seconds: 2.0
+  backoff_max_seconds: 20.0
+steps:
+  - id: notify_team
+    uses: slack.post_message
+    with:
+      channel: "#revenue"
+      text: >-
+        :warning: Payment failed for {{ event.data.object.receipt_email or event.data.object.customer_email or 'unknown customer' }}
+        — amount {{ event.data.object.amount }} {{ event.data.object.currency | upper }}.
+  - id: mark_past_due
+    uses: hubspot.upsert_contact
+    when: "event.data.object.receipt_email is not none"
+    with:
+      email: "{{ event.data.object.receipt_email }}"
+      lifecycle_stage: opportunity
+      properties:
+        payment_status: past_due
+        last_failure_reason: "{{ event.data.object.last_payment_error.message | default('unknown') }}"
+  - id: send_retry_email
+    uses: email.send
+    when: "event.data.object.receipt_email is not none"
+    with:
+      to: "{{ event.data.object.receipt_email }}"
+      subject: "Action required — your last payment couldn't be processed"
+      template: payment_retry

@@ -1,0 +1,38 @@
+{
+  "id": "evt_demo_checkout_001",
+  "object": "event",
+  "api_version": "2024-04-10",
+  "created": 1747800000,
+  "type": "checkout.session.completed",
+  "livemode": false,
+  "data": {
+    "object": {
+      "id": "cs_test_demo_001",
+      "object": "checkout.session",
+      "amount_subtotal": 14900,
+      "amount_total": 14900,
+      "currency": "usd",
+      "customer": "cus_demo_001",
+      "customer_details": {
+        "email": "rosa@acme-customer.test",
+        "name": "Rosa Diaz",
+        "phone": null,
+        "address": {
+          "city": "Brooklyn",
+          "country": "US",
+          "line1": "99 Precinct Pl",
+          "line2": null,
+          "postal_code": "11201",
+          "state": "NY"
+        }
+      },
+      "metadata": {
+        "plan": "starter",
+        "internal_account_id": "acct_demo_001"
+      },
+      "payment_intent": "pi_demo_001",
+      "payment_status": "paid",
+      "status": "complete"
+    }
+  }
+}

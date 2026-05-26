@@ -1,0 +1,13 @@
+{
+  "id": "lead_demo_001",
+  "event_type": "lead.high_value",
+  "first_name": "Jake",
+  "last_name": "Peralta",
+  "email": "jake@bigco-customer.test",
+  "company": "BigCo Inc.",
+  "annual_revenue_band": "10M-50M",
+  "lead_score": 92,
+  "utm_source": "blog/integration-automation-2026",
+  "utm_medium": "organic",
+  "suggested_owner": "ae@acme.test"
+}

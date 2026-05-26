@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ workflow.name }} · RevenueOps Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1><code>{{ workflow.name }}</code></h1>
+  <p class="subtle">{{ workflow.description or 'No description.' }}</p>
+  <p>Trigger: <strong>{{ workflow.trigger_provider }} · {{ workflow.trigger_event_type }}</strong></p>
+</header>
+
+<section>
+  <h2>Versions</h2>
+  {% for v in versions %}
+    <article class="version-card">
+      <header>
+        <span class="pill pill-{{ 'succeeded' if v.is_current else '' }}">
+          v{{ v.version_number }}{% if v.is_current %} · current{% endif %}
+        </span>
+        <span class="subtle">sha256:{{ v.content_hash[:12] }}…</span>
+        <span class="subtle">{{ v.created_at.strftime('%Y-%m-%d %H:%M:%SZ') if v.created_at else '' }}</span>
+      </header>
+      <pre class="code"><code>{{ v.yaml_source }}</code></pre>
+    </article>
+  {% else %}
+    <p class="empty">No versions yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

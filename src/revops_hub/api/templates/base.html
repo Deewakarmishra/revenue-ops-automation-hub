@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}RevenueOps Hub{% endblock %}</title>
+  <link rel="stylesheet" href="/static/console.css" />
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+</head>
+<body>
+  {% if user is defined and user %}
+    <nav class="topnav">
+      <div class="brand">
+        <strong>RevenueOps</strong>
+        <span class="brand-sub">Automation Hub</span>
+      </div>
+      <ul class="navlinks" id="navLinks">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/workflows">Workflows</a></li>
+        <li><a href="/runs">Runs</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/dlq">Dead Letter</a></li>
+        <li><a href="/connectors">Connectors</a></li>
+        <li><a href="/mock-calls">Mock Calls</a></li>
+        <li><a href="/demo">Demo</a></li>
+      </ul>
+      <div class="user">
+        <span class="user-email">{{ user.email }}</span>
+        <span class="badge">{{ tenant.slug }}</span>
+        <form action="/logout" method="post" class="inline-form">
+          <button class="btn-link" type="submit">Sign out</button>
+        </form>
+      </div>
+    </nav>
+  {% endif %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>RevenueOps Automation Hub · MIT · acilox</span>
+  </footer>
+</body>
+</html>

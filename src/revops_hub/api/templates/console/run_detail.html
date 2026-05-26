@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Run · {{ run.workflow_name }} · RevenueOps Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>{{ run.workflow_name }}</h1>
+  <p>
+    <span class="pill pill-{{ run.status.value }}">{{ run.status.value }}</span>
+    · attempt {{ run.attempt }}
+    · {{ run.duration_ms | humanize_duration_ms }}
+  </p>
+  {% if event %}
+  <p class="subtle">Triggered by event <code>{{ event.provider }}/{{ event.event_type }}</code>
+    (idem: <code>{{ event.idempotency_key }}</code>)
+  </p>
+  {% endif %}
+  {% if run.error_message %}
+  <div class="alert alert-error"><strong>Error:</strong> {{ run.error_message }}</div>
+  {% endif %}
+</header>
+
+<section>
+  <h2>Steps</h2>
+  {% for s in steps %}
+  <article class="step-card">
+    <header>
+      <span class="step-index">#{{ s.step_index + 1 }}</span>
+      <strong>{{ s.step_id }}</strong>
+      <span class="subtle">{{ s.uses }}</span>
+      <span class="pill pill-{{ s.status.value }}">{{ s.status.value }}</span>
+      <span class="subtle">attempt {{ s.attempt }}</span>
+      <span class="subtle">{{ s.duration_ms | humanize_duration_ms }}</span>
+    </header>
+    {% if s.error_message %}
+    <div class="alert alert-error">{{ s.error_message }}</div>
+    {% endif %}
+    <div class="step-grid">
+      <div>
+        <h4>Rendered input</h4>
+        <pre class="code"><code>{{ s.rendered_input | tojson(indent=2) }}</code></pre>
+      </div>
+      <div>
+        <h4>Output</h4>
+        <pre class="code"><code>{{ s.output | tojson(indent=2) }}</code></pre>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">No steps recorded.</p>
+  {% endfor %}
+</section>
+
+{% if event %}
+<section>
+  <h2>Event payload</h2>
+  <pre class="code"><code>{{ event.raw_payload | tojson(indent=2) }}</code></pre>
+</section>
+{% endif %}
+{% endblock %}

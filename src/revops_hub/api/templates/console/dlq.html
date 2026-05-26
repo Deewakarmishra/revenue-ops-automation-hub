@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dead Letter · RevenueOps Hub{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Dead Letter Queue</h1></header>
+
+{% if items %}
+<table class="table">
+  <thead>
+    <tr><th>Reason</th><th>Attempts</th><th>Last attempt</th><th>Event</th><th>Error</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for d in items %}
+    <tr>
+      <td><code>{{ d.reason }}</code></td>
+      <td>{{ d.attempts }}</td>
+      <td>{{ d.last_attempt_at.strftime('%Y-%m-%d %H:%M:%SZ') if d.last_attempt_at else '' }}</td>
+      <td>{% if d.event_id %}<code>{{ d.event_id }}</code>{% else %}—{% endif %}</td>
+      <td class="trunc" title="{{ d.error_message }}">{{ (d.error_message or '')[:120] }}</td>
+      <td>
+        {% if d.event_id %}
+        <form action="/dlq/{{ d.id }}/replay" method="post" class="inline-form">
+          <button class="btn btn-sm btn-primary" type="submit">Replay</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No dead-lettered items. 🎉</p>
+{% endif %}
+{% endblock %}
