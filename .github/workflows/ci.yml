@@ -25,7 +25,13 @@ jobs:
           --health-cmd "pg_isready -U revops -d revops_hub"
           --health-interval 5s --health-timeout 5s --health-retries 20
     env:
-      # Enables the integration suite (otherwise these tests skip themselves).
+      # The app builds its DSN from these settings; the integration suite also
+      # reads REVOPS_TEST_POSTGRES_URL to enable itself (otherwise it skips).
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: revops_hub
+      POSTGRES_USER: revops
+      POSTGRES_PASSWORD: ci
       REVOPS_TEST_POSTGRES_URL: postgresql+psycopg2://revops:ci@localhost:5432/revops_hub
     steps:
       - uses: actions/checkout@v4

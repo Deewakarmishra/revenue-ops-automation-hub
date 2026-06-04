@@ -49,12 +49,15 @@ def test_end_to_end_demo_run(pg_engine) -> None:
         session.flush()
 
         run = run_workflow_for_event(session, event.id)
-        session.commit()
 
-    assert run is not None
-    assert run.status == RunStatus.SUCCEEDED, run.error_message
-    assert run.workflow_name == "payment_success_revenue_ops"
-    assert len(run.step_runs) == 3
+        # Assert while the instance is still session-bound: after commit its
+        # attributes expire and the object detaches, so status / step_runs
+        # must be read here (the relationship is lazy-loaded).
+        assert run is not None
+        assert run.status == RunStatus.SUCCEEDED, run.error_message
+        assert run.workflow_name == "payment_success_revenue_ops"
+        assert len(run.step_runs) == 3
+        session.commit()
 
 
 def test_workflow_version_is_immutable_on_unchanged_content(pg_engine) -> None:
