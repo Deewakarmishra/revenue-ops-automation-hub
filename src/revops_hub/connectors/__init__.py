@@ -3,6 +3,13 @@
 Importing this package registers all bundled actions on the global registry.
 """
 
+# Side-effect imports — each module registers its actions on import.
+from revops_hub.connectors import (
+    email_provider,  # noqa: F401
+    http_generic,  # noqa: F401
+    hubspot,  # noqa: F401
+    slack,  # noqa: F401
+)
 from revops_hub.connectors.base import (
     ActionContext,
     ActionHandler,
@@ -17,12 +24,6 @@ from revops_hub.connectors.registry import (
     register_action,
     registry,
 )
-
-# Side-effect imports — each module registers its actions on import.
-from revops_hub.connectors import email_provider  # noqa: F401
-from revops_hub.connectors import http_generic  # noqa: F401
-from revops_hub.connectors import hubspot  # noqa: F401
-from revops_hub.connectors import slack  # noqa: F401
 
 __all__ = [
     "ActionContext",

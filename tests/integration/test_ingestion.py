@@ -5,17 +5,14 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
-import os
 import time
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from revops_hub.api.app import create_app
 from revops_hub.db.session import SessionLocal
-from revops_hub.models.event import Event
 from revops_hub.models.tenant import Tenant
 
 pytestmark = pytest.mark.integration
@@ -41,7 +38,7 @@ def client(pg_engine, monkeypatch):
 
 def _stripe_sig(raw: bytes, secret: str, ts: int | None = None) -> str:
     ts = ts or int(time.time())
-    sig = hmac.new(secret.encode("utf-8"), f"{ts}.".encode("utf-8") + raw, hashlib.sha256).hexdigest()
+    sig = hmac.new(secret.encode("utf-8"), f"{ts}.".encode() + raw, hashlib.sha256).hexdigest()
     return f"t={ts},v1={sig}"
 
 

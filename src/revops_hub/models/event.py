@@ -7,7 +7,8 @@ import uuid
 
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy import ForeignKey, String, Text, UniqueConstraint
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from revops_hub.db.base import Base
@@ -51,7 +52,7 @@ class Event(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     signature_verified: Mapped[bool] = mapped_column(default=False, nullable=False)
 
     tenant: Mapped[Tenant] = relationship(Tenant)
-    runs: Mapped[list["WorkflowRun"]] = relationship(  # noqa: F821 - forward ref
+    runs: Mapped[list[WorkflowRun]] = relationship(  # noqa: F821 - forward ref
         back_populates="event",
         cascade="all, delete-orphan",
     )

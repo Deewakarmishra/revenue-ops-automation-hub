@@ -87,20 +87,23 @@ where = ["src"]
 "revops_hub" = ["api/templates/**/*.html", "api/static/**/*"]
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "B", "UP", "S", "A", "C4", "T20"]
-ignore = ["S101", "T201"]
+# UP042: the codebase intentionally uses `str, Enum` (not StrEnum) for
+# JSON-stable string enums shared across the API + DB layers.
+ignore = ["S101", "T201", "UP042"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S101", "S105", "S106"]
 "alembic/**/*.py" = ["E501", "N806"]
+"**/config/settings.py" = ["S105"]  # placeholder defaults, not real secrets
 
 [tool.black]
-line-length = 100
+line-length = 120
 target-version = ["py311"]
 
 [tool.mypy]

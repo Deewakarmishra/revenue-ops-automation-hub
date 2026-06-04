@@ -6,12 +6,13 @@ import datetime as _dt
 import json
 import uuid
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Request, status
+from fastapi import APIRouter, Form, HTTPException, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy import desc, func, select
 
-from revops_hub.api.dependencies import DBSession, get_current_user, get_current_tenant
+from revops_hub.api.dependencies import DBSession, get_current_tenant, get_current_user
 from revops_hub.api.templating import templates
 from revops_hub.config import get_settings
 from revops_hub.connectors import list_actions
@@ -23,10 +24,13 @@ from revops_hub.models.event import Event, EventStatus
 from revops_hub.models.run import RunStatus, StepRun, WorkflowRun
 from revops_hub.models.workflow import WorkflowDefinition, WorkflowVersion
 
+if TYPE_CHECKING:
+    from revops_hub.models.user import User
+
 router = APIRouter(tags=["console"])
 
 
-def _require_html_user(request: Request, session) -> "User":  # type: ignore[name-defined]
+def _require_html_user(request: Request, session) -> User:
     user = get_current_user(request, session)
     if user is None:
         raise HTTPException(status_code=status.HTTP_307_TEMPORARY_REDIRECT, headers={"Location": "/login"})
@@ -375,7 +379,7 @@ def dlq_replay(dlq_id: uuid.UUID, request: Request, session: DBSession):
     session.flush()
 
     run = run_workflow_for_event(session, event.id)
-    dlq.resolved_at = _dt.datetime.now(_dt.timezone.utc)
+    dlq.resolved_at = _dt.datetime.now(_dt.UTC)
     dlq.resolution_note = (dlq.resolution_note or "") + f"\nReplayed by {user.email} at {dlq.resolved_at.isoformat()}"
     session.commit()
 

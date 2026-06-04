@@ -5,7 +5,8 @@ from __future__ import annotations
 import uuid
 
 from sqlalchemy import ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from revops_hub.db.base import Base
@@ -31,7 +32,7 @@ class WorkflowDefinition(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     trigger_event_type: Mapped[str | None] = mapped_column(String(120), index=True)
 
     tenant: Mapped[Tenant] = relationship(Tenant)
-    versions: Mapped[list["WorkflowVersion"]] = relationship(
+    versions: Mapped[list[WorkflowVersion]] = relationship(
         back_populates="definition",
         cascade="all, delete-orphan",
         order_by="WorkflowVersion.version_number.desc()",

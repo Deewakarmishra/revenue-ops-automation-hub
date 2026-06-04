@@ -8,7 +8,8 @@ import uuid
 
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy import ForeignKey, Integer, String, Text
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from revops_hub.db.base import Base
@@ -60,8 +61,8 @@ class WorkflowRun(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     error_message: Mapped[str | None] = mapped_column(Text)
     context: Mapped[dict] = mapped_column(JSONB, default=dict, nullable=False)
 
-    event: Mapped["Event"] = relationship(back_populates="runs")  # noqa: F821
-    step_runs: Mapped[list["StepRun"]] = relationship(
+    event: Mapped[Event] = relationship(back_populates="runs")  # noqa: F821
+    step_runs: Mapped[list[StepRun]] = relationship(
         back_populates="workflow_run",
         cascade="all, delete-orphan",
         order_by="StepRun.step_index",

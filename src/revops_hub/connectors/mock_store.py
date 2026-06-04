@@ -8,7 +8,7 @@ import uuid
 from collections import deque
 from dataclasses import dataclass, field
 from functools import lru_cache
-from typing import Any, Deque
+from typing import Any
 
 
 @dataclass
@@ -28,7 +28,7 @@ class MockCallStore:
 
     def __init__(self, capacity: int = 500) -> None:
         self._capacity = capacity
-        self._calls: Deque[MockCall] = deque(maxlen=capacity)
+        self._calls: deque[MockCall] = deque(maxlen=capacity)
         self._lock = threading.Lock()
 
     def record(self, call: MockCall) -> None:

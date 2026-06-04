@@ -13,7 +13,7 @@ SECRET = "whsec_test_supersecret"  # noqa: S105 — test fixture
 
 
 def _sign(raw: bytes, secret: str, timestamp: int) -> str:
-    msg = f"{timestamp}.".encode("utf-8") + raw
+    msg = f"{timestamp}.".encode() + raw
     sig = hmac.new(secret.encode("utf-8"), msg, hashlib.sha256).hexdigest()
     return f"t={timestamp},v1={sig}"
 

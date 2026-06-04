@@ -17,7 +17,7 @@ PROVIDER = "email"
 def _record_mock(ctx: ActionContext, to: str, subject: str, template: str | None, body: str | None) -> ActionResult:
     ctx.mock_store.record(
         MockCall(
-            timestamp=_dt.datetime.now(_dt.timezone.utc),
+            timestamp=_dt.datetime.now(_dt.UTC),
             tenant_id=ctx.tenant_id,
             run_id=ctx.run_id,
             step_id=ctx.step_id,

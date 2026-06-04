@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from revops_hub.engine.templating import RenderError, evaluate_condition, render_params, render_string
+from revops_hub.engine.templating import (
+    RenderError,
+    evaluate_condition,
+    render_params,
+    render_string,
+)
 
 
 @pytest.mark.unit

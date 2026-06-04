@@ -43,7 +43,7 @@ def _parse_header(header: str) -> tuple[int, list[str]]:
 
 
 def _compute_signature(secret: str, timestamp: int, raw_body: bytes) -> str:
-    payload = f"{timestamp}.".encode("utf-8") + raw_body
+    payload = f"{timestamp}.".encode() + raw_body
     return hmac.new(secret.encode("utf-8"), payload, hashlib.sha256).hexdigest()
 
 

@@ -85,7 +85,7 @@ class WorkflowDefinitionSchema(BaseModel):
         return v
 
     @model_validator(mode="after")
-    def _validate_unique_step_ids(self) -> "WorkflowDefinitionSchema":
+    def _validate_unique_step_ids(self) -> WorkflowDefinitionSchema:
         seen: set[str] = set()
         for step in self.steps:
             if step.id in seen:

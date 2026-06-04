@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from structlog.contextvars import bind_contextvars, unbind_contextvars
 
-from revops_hub.config import get_logger, get_settings
+from revops_hub.config import get_logger
 from revops_hub.connectors.base import ActionContext, ActionResult, ConnectorError
 from revops_hub.connectors.registry import ActionNotFoundError, get_action
 from revops_hub.engine.retry import decide_retry
@@ -25,7 +25,7 @@ _log = get_logger(__name__)
 
 
 def _now() -> _dt.datetime:
-    return _dt.datetime.now(_dt.timezone.utc)
+    return _dt.datetime.now(_dt.UTC)
 
 
 def _build_context(event: Event, step_outputs: dict[str, dict]) -> dict:
@@ -140,7 +140,6 @@ def execute_workflow_run(session: Session, run: WorkflowRun) -> WorkflowRun:
     The caller is responsible for the surrounding transaction.
     """
 
-    settings = get_settings()
     version = session.get(WorkflowVersion, run.workflow_version_id)
     if version is None:
         run.status = RunStatus.FAILED

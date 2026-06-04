@@ -1,5 +1,7 @@
 # revenue-ops-automation-hub
 
+[![CI](https://github.com/acilox/revenue-ops-automation-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/acilox/revenue-ops-automation-hub/actions/workflows/ci.yml)
+
 A self-hosted Python platform that turns payment and customer events into
 reliable multi-system automations — with signature verification, idempotent
 ingestion, queue-backed execution, per-step retries, dead-letter queue,

@@ -50,7 +50,11 @@ def serve(
 
     _bootstrap()
     settings = get_settings()
-    bind_host = host or (settings.app_host if settings.app_host and "*" not in settings.app_host else _DEFAULT_HOST_BIND)
+    bind_host = host or (
+        settings.app_host
+        if settings.app_host and "*" not in settings.app_host
+        else _DEFAULT_HOST_BIND
+    )
     bind_port = port or settings.app_port
     _console.print(f"[bold green]Serving[/bold green] revops_hub.api on http://{bind_host}:{bind_port}")
     uvicorn.run(
@@ -213,7 +217,13 @@ def demo() -> None:
     fixture = Path("data/sample/stripe_checkout_completed.json")
     if not fixture.exists():
         fixture = Path(__file__).resolve().parents[3] / "data/sample/stripe_checkout_completed.json"
-    demo_fire(str(fixture), provider="stripe", event_type=None, idempotency_key=None, tenant_slug=settings.demo_tenant_slug)
+    demo_fire(
+        str(fixture),
+        provider="stripe",
+        event_type=None,
+        idempotency_key=None,
+        tenant_slug=settings.demo_tenant_slug,
+    )
     _console.print(
         "\nOpen [bold]http://localhost:8000[/bold] (after `make serve`) to explore the operator console."
     )
@@ -266,7 +276,7 @@ def dlq_replay_cmd(
         event.error_message = None
         session.flush()
         run = run_workflow_for_event(session, event.id)
-        dlq.resolved_at = _dt.datetime.now(_dt.timezone.utc)
+        dlq.resolved_at = _dt.datetime.now(_dt.UTC)
         dlq.resolution_note = (dlq.resolution_note or "") + f"\nReplayed via CLI at {dlq.resolved_at.isoformat()}"
 
     if run is None:

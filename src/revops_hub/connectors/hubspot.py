@@ -32,7 +32,7 @@ def upsert_contact(params: dict[str, Any], ctx: ActionContext) -> ActionResult:
     if ctx.is_mock or ctx.settings.hubspot_private_app_token.startswith("__PLACEHOLDER__"):
         ctx.mock_store.record(
             MockCall(
-                timestamp=_dt.datetime.now(_dt.timezone.utc),
+                timestamp=_dt.datetime.now(_dt.UTC),
                 tenant_id=ctx.tenant_id,
                 run_id=ctx.run_id,
                 step_id=ctx.step_id,

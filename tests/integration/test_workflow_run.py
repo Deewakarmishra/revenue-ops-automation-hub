@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import pytest
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 # Importing connectors registers their actions.
@@ -15,9 +14,8 @@ from revops_hub.engine.executor import run_workflow_for_event
 from revops_hub.models.event import Event, EventStatus
 from revops_hub.models.run import RunStatus
 from revops_hub.models.tenant import Tenant
-from revops_hub.workflows.loader import load_workflows_from_dir
+from revops_hub.workflows.loader import load_workflows_from_dir, upsert_workflow_version
 from revops_hub.workflows.parser import parse_workflow_yaml
-from revops_hub.workflows.loader import upsert_workflow_version
 
 pytestmark = pytest.mark.integration
 
