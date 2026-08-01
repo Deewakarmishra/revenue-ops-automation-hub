@@ -282,5 +282,5 @@ endpoint and an end-to-end workflow run.
 ## About this code
 
 Open-source companion to the integrations and operator-tooling work done by
-[acilox](https://github.com/Deewakarmishra). For paid implementation, hardening,
+[deewakar](https://github.com/Deewakarmishra). For paid implementation, hardening,
 or extension of these patterns into a production environment, open an issue.
